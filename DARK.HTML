@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dark Theme Experience</title>
+    <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+    <script>tailwind.config={theme:{extend:{colors:{primary:'#8A2BE2',secondary:'#2D2D2D'},borderRadius:{'none':'0px','sm':'4px',DEFAULT:'8px','md':'12px','lg':'16px','xl':'20px','2xl':'24px','3xl':'32px','full':'9999px','button':'8px'}}}}</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css">
+    <style>
+        :where([class^="ri-"])::before { content: "\f3c2"; }
+        body {
+            background-color: #1A1A1A;
+            color: #E5E5E5;
+            font-family: 'Inter', sans-serif;
+        }
+        .gradient-bg {
+            background: linear-gradient(135deg, rgba(26, 26, 26, 0.8) 0%, rgba(45, 45, 45, 0.8) 100%);
+        }
+        .card {
+            background-color: #2D2D2D;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(138, 43, 226, 0.2);
+        }
+        .glow-effect {
+            box-shadow: 0 0 15px rgba(138, 43, 226, 0.5);
+        }
+        .glow-effect:hover {
+            box-shadow: 0 0 25px rgba(138, 43, 226, 0.7);
+        }
+        .nav-link {
+            position: relative;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: #8A2BE2;
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        .hero-section {
+            background-image: url('https://readdy.ai/api/search-image?query=abstract%2520dark%2520futuristic%2520digital%2520landscape%2520with%2520subtle%2520purple%2520glowing%2520elements%252C%2520tech%2520grid%2520patterns%2520in%2520the%2520distance%252C%2520dark%2520atmosphere%2520with%2520a%2520hint%2520of%2520mystery%252C%2520perfect%2520for%2520website%2520hero%2520background%252C%2520professional%2520high%2520quality%2520render&width=1920&height=1080&seq=12345&orientation=landscape');
+            background-size: cover;
+            background-position: center;
+        }
+        input[type="number"]::-webkit-inner-spin-button,
+        input[type="number"]::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        .custom-checkbox {
+            appearance: none;
+            -webkit-appearance: none;
+            width: 20px;
+            height: 20px;
+            background-color: #2D2D2D;
+            border: 2px solid #4D4D4D;
+            border-radius: 4px;
+            cursor: pointer;
+            position: relative;
+            transition: all 0.2s ease;
+        }
+        .custom-checkbox:checked {
+            background-color: #8A2BE2;
+            border-color: #8A2BE2;
+        }
+        .custom-checkbox:checked::after {
+            content: '';
+            position: absolute;
+            top: 3px;
+            left: 6px;
+            width: 5px;
+            height: 10px;
+            border: solid white;
+            border-width: 0 2px 2px 0;
+            transform: rotate(45deg);
+        }
+        .custom-switch {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 24px;
+        }
+        .custom-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #2D2D2D;
+            transition: .4s;
+            border-radius: 24px;
+        }
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 18px;
+            width: 18px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+        input:checked + .slider {
+            background-color: #8A2BE2;
+        }
+        input:checked + .slider:before {
+            transform: translateX(26px);
+        }
+        .custom-range {
+            -webkit-appearance: none;
+            width: 100%;
+            height: 6px;
+            background: #2D2D2D;
+            border-radius: 5px;
+            outline: none;
+        }
+        .custom-range::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            background: #8A2BE2;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+        .custom-range::-moz-range-thumb {
+            width: 18px;
+            height: 18px;
+            background: #8A2BE2;
+            border-radius: 50%;
+            cursor: pointer;
+            border: none;
+        }
+        .fade-in {
+            animation: fadeIn 1s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <header class="fixed w-full z-50 bg-[#1A1A1A]/90 backdrop-blur-md">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <a href="#" class="text-white font-['Pacifico'] text-2xl">logo</a>
+                <nav class="hidden md:flex space-x-8">
+                    <a href="#" class="nav-link text-white hover:text-primary transition">Home</a>
+                    <a href="#" class="nav-link text-white hover:text-primary transition">Features</a>
+                    <a href="#" class="nav-link text-white hover:text-primary transition">Projects</a>
+                    <a href="#" class="nav-link text-white hover:text-primary transition">Testimonials</a>
+                    <a href="#" class="nav-link text-white hover:text-primary transition">Contact</a>
+                </nav>
+                <div class="flex items-center space-x-4">
+                    <button class="bg-transparent border border-primary text-primary px-5 py-2 !rounded-button hover:bg-primary hover:text-white transition whitespace-nowrap">Sign In</button>
+                    <button class="bg-primary text-white px-5 py-2 !rounded-button hover:opacity-90 transition whitespace-nowrap">Get Started</button>
+                    <button class="md:hidden text-white">
+                        <div class="w-8 h-8 flex items-center justify-center">
+                            <i class="ri-menu-line ri-lg"></i>
+                        </div>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero-section min-h-screen flex items-center relative">
+        <div class="absolute inset-0 bg-gradient-to-r from-[#1A1A1A]/90 to-[#1A1A1A]/60"></div>
+        <div class="container mx-auto px-6 py-24 relative z-10">
+            <div class="max-w-3xl fade-in">
+                <h1 class="text-5xl md:text-6xl font-bold text-white leading-tight mb-6">Elevate Your Digital Experience</h1>
+                <p class="text-xl text-gray-300 mb-8">Discover a new dimension of web interaction with our cutting-edge platform. Designed for the future, built for today.</p>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <button class="bg-primary text-white px-8 py-3 !rounded-button hover:opacity-90 transition glow-effect whitespace-nowrap">Get Started</button>
+                    <button class="bg-transparent border border-white text-white px-8 py-3 !rounded-button hover:bg-white/10 transition whitespace-nowrap">Learn More</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 bg-[#1A1A1A]">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-4xl font-bold text-white mb-4">Our Core Features</h2>
+                <p class="text-xl text-gray-300 max-w-3xl mx-auto">Explore the powerful tools and capabilities that set our platform apart from the competition.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="card p-8 rounded-lg fade-in">
+                    <div class="w-14 h-14 bg-primary/20 rounded-lg flex items-center justify-center mb-6">
+                        <i class="ri-shield-line ri-xl text-primary"></i>
+                    </div>
+                    <h3 class="text-2xl font-semibold text-white mb-4">Advanced Security</h3>
+                    <p class="text-gray-300">Enterprise-grade protection with end-to-end encryption and multi-factor authentication to keep your data safe.</p>
+                </div>
+                <div class="card p-8 rounded-lg fade-in">
+                    <div class="w-14 h-14 bg-primary/20 rounded-lg flex items-center justify-center mb-6">
+                        <i class="ri-speed-line ri-xl text-primary"></i>
+                    </div>
+                    <h3 class="text-2xl font-semibold text-white mb-4">Lightning Performance</h3>
+                    <p class="text-gray-300">Optimized for speed with global CDN distribution and efficient code architecture for instant response times.</p>
+                </div>
+                <div class="card p-8 rounded-lg fade-in">
+                    <div class="w-14 h-14 bg-primary/20 rounded-lg flex items-center justify-center mb-6">
+                        <i class="ri-layout-grid-line ri-xl text-primary"></i>
+                    </div>
+                    <h3 class="text-2xl font-semibold text-white mb-4">Intuitive Interface</h3>
+                    <p class="text-gray-300">User-centric design with seamless navigation and accessible controls for an effortless experience.</p>
+                </div>
+                <div class="card p-8 rounded-lg fade-in">
+                    <div class="w-14 h-14 bg-primary/20 rounded-lg flex items-center justify-center mb-6">
+                        <i class="ri-pie-chart-line ri-xl text-primary"></i>
+                    </div>
+                    <h3 class="text-2xl font-semibold text-white mb-4">Detailed Analytics</h3>
+                    <p class="text-gray-300">Comprehensive data insights with customizable dashboards and real-time reporting capabilities.</p>
+                </div>
+                <div class="card p-8 rounded-lg fade-in">
+                    <div class="w-14 h-14 bg-primary/20 rounded-lg flex items-center justify-center mb-6">
+                        <i class="ri-cloud-line ri-xl text-primary"></i>
+                    </div>
+                    <h3 class="text-2xl font-semibold text-white mb-4">Cloud Integration</h3>
+                    <p class="text-gray-300">Seamless connectivity with major cloud providers and third-party services for extended functionality.</p>
+                </div>
+                <div class="card p-8 rounded-lg fade-in">
+                    <div class="w-14 h-14 bg-primary/20 rounded-lg flex items-center justify-center mb-6">
+                        <i class="ri-customer-service-line ri-xl text-primary"></i>
+                    </div>
+                    <h3 class="text-2xl font-semibold text-white mb-4">24/7 Support</h3>
+                    <p class="text-gray-300">Dedicated assistance available around the clock with expert technicians and comprehensive documentation.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 bg-[#1A1A1A]">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col lg:flex-row items-center gap-12">
+                <div class="lg:w-1/2 fade-in">
+                    <h2 class="text-4xl font-bold text-white mb-6">Powerful Dashboard for Complete Control</h2>
+                    <p class="text-xl text-gray-300 mb-8">Our intuitive dashboard gives you complete oversight and control of your projects. Monitor performance, analyze data, and make informed decisions with ease.</p>
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-start">
+                            <div class="w-6 h-6 flex items-center justify-center mt-1">
+                                <i class="ri-check-line text-primary"></i>
+                            </div>
+                            <span class="ml-3 text-gray-300">Real-time performance monitoring</span>
+                        </li>
+                        <li class="flex items-start">
+                            <div class="w-6 h-6 flex items-center justify-center mt-1">
+                                <i class="ri-check-line text-primary"></i>
+                            </div>
+                            <span class="ml-3 text-gray-300">Customizable widgets and layouts</span>
+                        </li>
+                        <li class="flex items-start">
+                            <div class="w-6 h-6 flex items-center justify-center mt-1">
+                                <i class="ri-check-line text-primary"></i>
+                            </div>
+                            <span class="ml-3 text-gray-300">Advanced filtering and search capabilities</span>
+                        </li>
+                        <li class="flex items-start">
+                            <div class="w-6 h-6 flex items-center justify-center mt-1">
+                                <i class="ri-check-line text-primary"></i>
+                            </div>
+                            <span class="ml-3 text-gray-300">Exportable reports and insights</span>
+                        </li>
+                    </ul>
+                    <button class="bg-primary text-white px-8 py-3 !rounded-button hover:opacity-90 transition whitespace-nowrap">Explore Dashboard</button>
+                </div>
+                <div class="lg:w-1/2 fade-in">
+                    <div class="rounded-xl overflow-hidden shadow-2xl">
+                        <img src="https://readdy.ai/api/search-image?query=dark%2520theme%2520dashboard%2520interface%2520with%2520purple%2520accents%252C%2520showing%2520analytics%2520charts%252C%2520data%2520visualizations%252C%2520and%2520control%2520panels%252C%2520modern%2520UI%2520design%2520with%2520dark%2520background%2520and%2520glowing%2520elements%252C%2520professional%2520high%2520quality%2520render&width=800&height=600&seq=67890&orientation=landscape" alt="Dashboard Interface" class="w-full h-auto object-top">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 bg-[#1A1A1A]">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-4xl font-bold text-white mb-4">Recent Projects</h2>
+                <p class="text-xl text-gray-300 max-w-3xl mx-auto">Explore our latest work and see how we've helped clients transform their digital presence.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="card rounded-lg overflow-hidden fade-in">
+                    <img src="https://readdy.ai/api/search-image?query=dark%2520theme%2520tech%2520project%2520visualization%252C%2520futuristic%2520interface%2520design%2520with%2520purple%2520glowing%2520elements%252C%2520abstract%2520digital%2520concept%2520representing%2520a%2520modern%2520web%2520application%252C%2520professional%2520high%2520quality%2520render&width=600&height=400&seq=12346&orientation=landscape" alt="Project 1" class="w-full h-64 object-cover object-top">
+                    <div class="p-6">
+                        <h3 class="text-2xl font-semibold text-white mb-2">Nexus Platform</h3>
+                        <p class="text-gray-300 mb-4">A comprehensive SaaS solution for enterprise resource planning with advanced AI capabilities.</p>
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="bg-[#2D2D2D] text-primary text-sm px-3 py-1 rounded-full">React</span>
+                            <span class="bg-[#2D2D2D] text-primary text-sm px-3 py-1 rounded-full">Node.js</span>
+                            <span class="bg-[#2D2D2D] text-primary text-sm px-3 py-1 rounded-full">GraphQL</span>
+                        </div>
+                        <a href="#" class="text-primary hover:underline flex items-center">
+                            View Case Study
+                            <div class="w-5 h-5 flex items-center justify-center ml-1">
+                                <i class="ri-arrow-right-line"></i>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+                <div class="card rounded-lg overflow-hidden fade-in">
+                    <img src="https://readdy.ai/api/search-image?query=dark%2520theme%2520tech%2520project%2520visualization%252C%2520cybersecurity%2520dashboard%2520with%2520purple%2520and%2520blue%2520glowing%2520elements%252C%2520network%2520security%2520monitoring%2520interface%252C%2520professional%2520high%2520quality%2520render&width=600&height=400&seq=12347&orientation=landscape" alt="Project 2" class="w-full h-64 object-cover object-top">
+                    <div class="p-6">
+                        <h3 class="text-2xl font-semibold text-white mb-2">Sentinel Security</h3>
+                        <p class="text-gray-300 mb-4">Advanced cybersecurity platform providing real-time threat detection and automated response.</p>
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="bg-[#2D2D2D] text-primary text-sm px-3 py-1 rounded-full">Python</span>
+                            <span class="bg-[#2D2D2D] text-primary text-sm px-3 py-1 rounded-full">Kubernetes</span>
+                            <span class="bg-[#2D2D2D] text-primary text-sm px-3 py-1 rounded-full">TensorFlow</span>
+                        </div>
+                        <a href="#" class="text-primary hover:underline flex items-center">
+                            View Case Study
+                            <div class="w-5 h-5 flex items-center justify-center ml-1">
+                                <i class="ri-arrow-right-line"></i>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+                <div class="card rounded-lg overflow-hidden fade-in">
+                    <img src="https://readdy.ai/api/search-image?query=dark%2520theme%2520tech%2520project%2520visualization%252C%2520e-commerce%2520platform%2520with%2520purple%2520accents%252C%2520showing%2520product%2520catalog%2520and%2520checkout%2520interface%252C%2520modern%2520shopping%2520experience%2520design%252C%2520professional%2520high%2520quality%2520render&width=600&height=400&seq=12348&orientation=landscape" alt="Project 3" class="w-full h-64 object-cover object-top">
+                    <div class="p-6">
+                        <h3 class="text-2xl font-semibold text-white mb-2">Quantum Commerce</h3>
+                        <p class="text-gray-300 mb-4">Next-generation e-commerce platform with personalized shopping experiences and AI recommendations.</p>
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="bg-[#2D2D2D] text-primary text-sm px-3 py-1 rounded-full">Vue.js</span>
+                            <span class="bg-[#2D2D2D] text-primary text-sm px-3 py-1 rounded-full">Go</span>
+                            <span class="bg-[#2D2D2D] text-primary text-sm px-3 py-1 rounded-full">PostgreSQL</span>
+                        </div>
+                        <a href="#" class="text-primary hover:underline flex items-center">
+                            View Case Study
+                            <div class="w-5 h-5 flex items-center justify-center ml-1">
+                                <i class="ri-arrow-right-line"></i>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center mt-12">
+                <button class="bg-transparent border border-primary text-primary px-8 py-3 !rounded-button hover:bg-primary hover:text-white transition whitespace-nowrap">View All Projects</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 bg-[#1A1A1A]">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-4xl font-bold text-white mb-4">What Our Clients Say</h2>
+                <p class="text-xl text-gray-300 max-w-3xl mx-auto">Hear from the businesses and individuals who have experienced our solutions firsthand.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="card p-8 rounded-lg fade-in">
+                    <div class="flex items-center mb-6">
+                        <div class="w-5 h-5 flex items-center justify-center text-primary">
+                            <i class="ri-double-quotes-l ri-lg"></i>
+                        </div>
+                    </div>
+                    <p class="text-gray-300 mb-6">The platform has completely transformed our workflow. The intuitive interface and powerful features have increased our productivity by over 40%. Highly recommended for any tech-focused team.</p>
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-primary/20 rounded-full flex items-center justify-center mr-4">
+                            <span class="text-primary font-semibold">JD</span>
+                        </div>
+                        <div>
+                            <h4 class="text-white font-semibold">Jonathan Davis</h4>
+                            <p class="text-gray-400 text-sm">CTO, Innovate Solutions</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="card p-8 rounded-lg fade-in">
+                    <div class="flex items-center mb-6">
+                        <div class="w-5 h-5 flex items-center justify-center text-primary">
+                            <i class="ri-double-quotes-l ri-lg"></i>
+                        </div>
+                    </div>
+                    <p class="text-gray-300 mb-6">As a startup, we needed a solution that could scale with our rapid growth. This platform not only met our expectations but exceeded them in every way. The support team has been exceptional.</p>
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-primary/20 rounded-full flex items-center justify-center mr-4">
+                            <span class="text-primary font-semibold">EM</span>
+                        </div>
+                        <div>
+                            <h4 class="text-white font-semibold">Emily Mitchell</h4>
+                            <p class="text-gray-400 text-sm">Founder, NexGen Tech</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="card p-8 rounded-lg fade-in">
+                    <div class="flex items-center mb-6">
+                        <div class="w-5 h-5 flex items-center justify-center text-primary">
+                            <i class="ri-double-quotes-l ri-lg"></i>
+                        </div>
+                    </div>
+                    <p class="text-gray-300 mb-6">The security features are unmatched in the industry. As a financial institution, data protection is our top priority, and this platform delivers peace of mind with its robust security infrastructure.</p>
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-primary/20 rounded-full flex items-center justify-center mr-4">
+                            <span class="text-primary font-semibold">RK</span>
+                        </div>
+                        <div>
+                            <h4 class="text-white font-semibold">Robert Kim</h4>
+                            <p class="text-gray-400 text-sm">Security Director, Global Finance</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 bg-[#1A1A1A]">
+        <div class="container mx-auto px-6">
+            <div class="bg-[#2D2D2D] rounded-2xl p-12 relative overflow-hidden fade-in">
+                <div class="absolute top-0 right-0 w-1/3 h-full opacity-10" style="background: linear-gradient(135deg, #8A2BE2 0%, #5D3FD3 100%);"></div>
+                <div class="relative z-10 flex flex-col lg:flex-row items-center justify-between gap-8">
+                    <div class="lg:w-2/3">
+                        <h2 class="text-4xl font-bold text-white mb-4">Ready to Transform Your Digital Experience?</h2>
+                        <p class="text-xl text-gray-300">Join thousands of businesses already leveraging our platform to drive growth and innovation.</p>
+                    </div>
+                    <div class="lg:w-1/3 flex flex-col sm:flex-row gap-4">
+                        <button class="bg-primary text-white px-8 py-3 !rounded-button hover:opacity-90 transition glow-effect whitespace-nowrap">Get Started</button>
+                        <button class="bg-transparent border border-white text-white px-8 py-3 !rounded-button hover:bg-white/10 transition whitespace-nowrap">Schedule Demo</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 bg-[#1A1A1A]">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-4xl font-bold text-white mb-4">Pricing Plans</h2>
+                <p class="text-xl text-gray-300 max-w-3xl mx-auto">Choose the perfect plan for your needs with transparent pricing and no hidden fees.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="card p-8 rounded-lg fade-in">
+                    <h3 class="text-2xl font-semibold text-white mb-2">Starter</h3>
+                    <p class="text-gray-400 mb-6">Perfect for individuals and small projects</p>
+                    <div class="mb-6">
+                        <span class="text-4xl font-bold text-white">$29</span>
+                        <span class="text-gray-400">/month</span>
+                    </div>
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-start">
+                            <div class="w-6 h-6 flex items-center justify-center mt-1">
+                                <i class="ri-check-line text-primary"></i>
+                            </div>
+                            <span class="ml-3 text-gray-300">Up to 5 projects</span>
+                        </li>
+                        <li class="flex items-start">
+                            <div class="w-6 h-6 flex items-center justify-center mt-1">
+                                <i class="ri-check-line text-primary"></i>
+                            </div>
+                            <span class="ml-3 text-gray-300">Basic analytics</span>
+                        </li>
+                        <li class="flex items-start">
+                            <div class="w-6 h-6 flex items-center justify-center mt-1">
+                                <i class="ri-check-line text-primary"></i>
+                            </div>
+                            <span class="ml-3 text-gray-300">24/7 support</span>
+                        </li>
+                        <li class="flex items-start">
+                            <div class="w-6 h-6 flex items-center justify-center mt-1">
+                                <i class="ri-check-line text-primary"></i>
+                            </div>
+                            <span class="ml-3 text-gray-300">1 team member</span>
+                        </li>
+                    </ul>
+                    <button class="w-full bg-transparent border border-primary text-primary px-6 py-3 !rounded-button hover:bg-primary hover:text-white transition whitespace-nowrap">Get Started</button>
+                </div>
+                <div class="card p-8 rounded-lg relative fade-in">
+                    <div class="absolute -top-4 left-0 right-0 flex justify-center">
+                        <span class="bg-primary text-white text-sm px-4 py-1 rounded-full">Most Popular</span>
+                    </div>
+                    <h3 class="text-2xl font-semibold text-white mb-2">Professional</h3>
+                    <p class="text-gray-400 mb-6">Ideal for growing businesses and teams</p>
+                    <div class="mb-6">
+                        <span class="text-4xl font-bold text-white">$79</span>
+                        <span class="text-gray-400">/month</span>
+                    </div>
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-start">
+                            <div class="w-6 h-6 flex items-center justify-center mt-1">
+                                <i class="ri-check-line text-primary"></i>
+                            </div>
+                            <span class="ml-3 text-gray-300">Up to 20 projects</span>
+                        </li>
+                        <li class="flex items-start">
+                            <div class="w-6 h-6 flex items-center justify-center mt-1">
+                                <i class="ri-check-line text-primary"></i>
+                            </div>
+                            <span class="ml-3 text-gray-300">Advanced analytics</span>
+                        </li>
+                        <li class="flex items-start">
+                            <div class="w-6 h-6 flex items-center justify-center mt-1">
+                                <i class="ri-check-line text-primary"></i>
+                            </div>
+                            <span class="ml-3 text-gray-300">Priority support</span>
+                        </li>
+                        <li class="flex items-start">
+                            <div class="w-6 h-6 flex items-center justify-center mt-1">
+                                <i class="ri-check-line text-primary"></i>
+                            </div>
+                            <span class="ml-3 text-gray-300">5 team members</span>
+                        </li>
+                        <li class="flex items-start">
+                            <div class="w-6 h-6 flex items-center justify-center mt-1">
+                                <i class="ri-check-line text-primary"></i>
+                            </div>
+                            <span class="ml-3 text-gray-300">Custom integrations</span>
+                        </li>
+                    </ul>
+                    <button class="w-full bg-primary text-white px-6 py-3 !rounded-button hover:opacity-90 transition glow-effect whitespace-nowrap">Get Started</button>
+                </div>
+                <div class="card p-8 rounded-lg fade-in">
+                    <h3 class="text-2xl font-semibold text-white mb-2">Enterprise</h3>
+                    <p class="text-gray-400 mb-6">For large organizations with complex needs</p>
+                    <div class="mb-6">
+                        <span class="text-4xl font-bold text-white">$199</span>
+                        <span class="text-gray-400">/month</span>
+                    </div>
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-start">
+                            <div class="w-6 h-6 flex items-center justify-center mt-1">
+                                <i class="ri-check-line text-primary"></i>
+                            </div>
+                            <span class="ml-3 text-gray-300">Unlimited projects</span>
+                        </li>
+                        <li class="flex items-start">
+                            <div class="w-6 h-6 flex items-center justify-center mt-1">
+                                <i class="ri-check-line text-primary"></i>
+                            </div>
+                            <span class="ml-3 text-gray-300">Enterprise analytics</span>
+                        </li>
+                        <li class="flex items-start">
+                            <div class="w-6 h-6 flex items-center justify-center mt-1">
+                                <i class="ri-check-line text-primary"></i>
+                            </div>
+                            <span class="ml-3 text-gray-300">Dedicated support</span>
+                        </li>
+                        <li class="flex items-start">
+                            <div class="w-6 h-6 flex items-center justify-center mt-1">
+                                <i class="ri-check-line text-primary"></i>
+                            </div>
+                            <span class="ml-3 text-gray-300">Unlimited team members</span>
+                        </li>
+                        <li class="flex items-start">
+                            <div class="w-6 h-6 flex items-center justify-center mt-1">
+                                <i class="ri-check-line text-primary"></i>
+                            </div>
+                            <span class="ml-3 text-gray-300">Advanced security features</span>
+                        </li>
+                    </ul>
+                    <button class="w-full bg-transparent border border-primary text-primary px-6 py-3 !rounded-button hover:bg-primary hover:text-white transition whitespace-nowrap">Contact Sales</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 bg-[#1A1A1A]">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col lg:flex-row gap-16">
+                <div class="lg:w-1/2 fade-in">
+                    <h2 class="text-4xl font-bold text-white mb-6">Frequently Asked Questions</h2>
+                    <p class="text-xl text-gray-300 mb-8">Find answers to common questions about our platform, features, and pricing.</p>
+                    <div class="space-y-6">
+                        <div class="border-b border-[#3D3D3D] pb-6">
+                            <h3 class="text-xl font-semibold text-white mb-3">How secure is your platform?</h3>
+                            <p class="text-gray-300">Our platform employs enterprise-grade security measures including end-to-end encryption, regular security audits, and compliance with industry standards like SOC 2 and GDPR to ensure your data remains protected.</p>
+                        </div>
+                        <div class="border-b border-[#3D3D3D] pb-6">
+                            <h3 class="text-xl font-semibold text-white mb-3">Can I upgrade or downgrade my plan?</h3>
+                            <p class="text-gray-300">Yes, you can easily upgrade or downgrade your subscription plan at any time through your account dashboard. Changes to your billing will be prorated based on the remaining days in your billing cycle.</p>
+                        </div>
+                        <div class="border-b border-[#3D3D3D] pb-6">
+                            <h3 class="text-xl font-semibold text-white mb-3">Do you offer custom solutions?</h3>
+                            <p class="text-gray-300">Absolutely. Our team specializes in creating tailored solutions to meet specific business requirements. Contact our sales team to discuss your unique needs and how we can develop a custom implementation.</p>
+                        </div>
+                        <div class="border-b border-[#3D3D3D] pb-6">
+                            <h3 class="text-xl font-semibold text-white mb-3">What kind of support do you provide?</h3>
+                            <p class="text-gray-300">We offer 24/7 support across all plans, with varying response times based on your subscription level. Enterprise clients receive dedicated support managers and priority response times.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="lg:w-1/2 fade-in">
+                    <div class="bg-[#2D2D2D] rounded-xl p-8">
+                        <h3 class="text-2xl font-semibold text-white mb-6">Still have questions?</h3>
+                        <p class="text-gray-300 mb-8">Our team is ready to help you find the perfect solution for your business needs.</p>
+                        <form>
+                            <div class="space-y-4 mb-6">
+                                <div>
+                                    <label for="name" class="block text-gray-300 mb-2">Full Name</label>
+                                    <input type="text" id="name" class="w-full bg-[#1A1A1A] border border-[#3D3D3D] rounded text-white px-4 py-3 focus:outline-none focus:border-primary">
+                                </div>
+                                <div>
+                                    <label for="email" class="block text-gray-300 mb-2">Email Address</label>
+                                    <input type="email" id="email" class="w-full bg-[#1A1A1A] border border-[#3D3D3D] rounded text-white px-4 py-3 focus:outline-none focus:border-primary">
+                                </div>
+                                <div>
+                                    <label for="message" class="block text-gray-300 mb-2">Your Message</label>
+                                    <textarea id="message" rows="4" class="w-full bg-[#1A1A1A] border border-[#3D3D3D] rounded text-white px-4 py-3 focus:outline-none focus:border-primary"></textarea>
+                                </div>
+                                <div class="flex items-center">
+                                    <input type="checkbox" id="consent" class="custom-checkbox mr-3">
+                                    <label for="consent" class="text-gray-300 text-sm">I agree to the processing of my personal data according to the Privacy Policy</label>
+                                </div>
+                            </div>
+                            <button type="submit" class="w-full bg-primary text-white px-6 py-3 !rounded-button hover:opacity-90 transition whitespace-nowrap">Send Message</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 bg-[#1A1A1A]">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-4xl font-bold text-white mb-4">Stay Updated</h2>
+                <p class="text-xl text-gray-300 max-w-3xl mx-auto">Subscribe to our newsletter for the latest updates, industry insights, and exclusive offers.</p>
+            </div>
+            <div class="max-w-2xl mx-auto">
+                <form class="flex flex-col sm:flex-row gap-4">
+                    <input type="email" placeholder="Enter your email address" class="flex-1 bg-[#2D2D2D] border-none rounded text-white px-4 py-3 focus:outline-none focus:ring-2 focus:ring-primary">
+                    <button type="submit" class="bg-primary text-white px-8 py-3 !rounded-button hover:opacity-90 transition whitespace-nowrap">Subscribe</button>
+                </form>
+                <p class="text-gray-400 text-sm mt-4 text-center">By subscribing, you agree to our Privacy Policy and consent to receive updates from our company.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-[#1A1A1A] border-t border-[#2D2D2D] pt-16 pb-8">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 mb-12">
+                <div class="lg:col-span-2">
+                    <a href="#" class="text-white font-['Pacifico'] text-2xl mb-4 inline-block">logo</a>
+                    <p class="text-gray-400 mb-6">Empowering businesses with cutting-edge digital solutions that drive growth, innovation, and exceptional user experiences.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 bg-[#2D2D2D] rounded-full flex items-center justify-center text-white hover:bg-primary transition">
+                            <i class="ri-twitter-x-line"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-[#2D2D2D] rounded-full flex items-center justify-center text-white hover:bg-primary transition">
+                            <i class="ri-linkedin-line"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-[#2D2D2D] rounded-full flex items-center justify-center text-white hover:bg-primary transition">
+                            <i class="ri-github-line"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-[#2D2D2D] rounded-full flex items-center justify-center text-white hover:bg-primary transition">
+                            <i class="ri-instagram-line"></i>
+                        </a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-white font-semibold mb-4">Company</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-gray-400 hover:text-primary transition">About Us</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-primary transition">Careers</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-primary transition">Blog</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-primary transition">Press</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-primary transition">Partners</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-semibold mb-4">Products</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-gray-400 hover:text-primary transition">Platform</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-primary transition">Solutions</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-primary transition">Pricing</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-primary transition">Integrations</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-primary transition">Documentation</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-semibold mb-4">Resources</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-gray-400 hover:text-primary transition">Help Center</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-primary transition">Community</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-primary transition">Developers</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-primary transition">Status</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-primary transition">Contact Us</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-[#2D2D2D] pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-400 text-sm mb-4 md:mb-0">© 2025 logo. All rights reserved.</p>
+                <div class="flex flex-wrap gap-4 text-sm">
+                    <a href="#" class="text-gray-400 hover:text-primary transition">Terms of Service</a>
+                    <a href="#" class="text-gray-400 hover:text-primary transition">Privacy Policy</a>
+                    <a href="#" class="text-gray-400 hover:text-primary transition">Cookie Policy</a>
+                    <a href="#" class="text-gray-400 hover:text-primary transition">Sitemap</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Fade-in animation for elements
+            const fadeElements = document.querySelectorAll('.fade-in');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            fadeElements.forEach(element => {
+                element.style.opacity = '0';
+                element.style.transform = 'translateY(20px)';
+                element.style.transition = 'opacity 0.6s ease-out, transform 0.6s ease-out';
+                observer.observe(element);
+            });
+        });
+
+        document.addEventListener('DOMContentLoaded', function() {
+            // Custom checkbox functionality
+            const checkboxes = document.querySelectorAll('.custom-checkbox');
+            checkboxes.forEach(checkbox => {
+                checkbox.addEventListener('click', function() {
+                    this.checked = !this.checked;
+                });
+            });
+        });
+
+        document.addEventListener('DOMContentLoaded', function() {
+            // Custom switch functionality
+            const switches = document.querySelectorAll('.custom-switch input');
+            switches.forEach(switchEl => {
+                switchEl.addEventListener('change', function() {
+                    // Toggle functionality is handled by CSS
+                });
+            });
+        });
+
+        document.addEventListener('DOMContentLoaded', function() {
+            // Smooth scrolling for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    if (targetId !== '#') {
+                        document.querySelector(targetId).scrollIntoView({
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
